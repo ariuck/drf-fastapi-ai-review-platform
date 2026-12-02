@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from rest_framework.viewsets import ViewSet
 
 from .models import Product
+from .paginations import ProductPageNumberPagination
 from .serializers import ProductSerializer
 
 
@@ -11,7 +12,7 @@ class ProductViewSet(ViewSet):
     """
     Product CRUD API
 
-    - list     : 상품 목록 조회 (GET /products/)
+    - list     : 상품 목록 조회, 페이지 단위 (GET /products/?page=1&page_size=3)
     - retrieve : 상품 상세 조회 (GET /products/{id}/)
     - create   : 상품 생성 (POST /products/)
     - update   : 상품 수정 (PUT /products/{id}/)
@@ -21,9 +22,14 @@ class ProductViewSet(ViewSet):
     """
 
     def list(self, request):
-        products = Product.objects.all().order_by("-id")
-        serializer = ProductSerializer(products, many=True, context={"request": request})
-        return Response(serializer.data)
+        # 최신순으로 정렬해야 페이지마다 결과가 일정하다
+        queryset = Product.objects.all().order_by("-id")
+
+        paginator = ProductPageNumberPagination()
+        page = paginator.paginate_queryset(queryset, request)  # 범위 밖 page → 404 "Invalid page."
+
+        serializer = ProductSerializer(page, many=True, context={"request": request})
+        return paginator.get_paginated_response(serializer.data)
 
     def retrieve(self, request, pk=None):
         product = get_object_or_404(Product, pk=pk)

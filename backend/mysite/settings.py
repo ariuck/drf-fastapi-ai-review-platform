@@ -142,6 +142,15 @@ MEDIA_ROOT = BASE_DIR / "media"
 AUTH_USER_MODEL = "accounts.User"
 
 
+# Django REST framework
+# 기본 페이지네이션: GenericAPIView/ModelViewSet 기반 목록 API에 자동 적용된다.
+# 직접 작성한 ViewSet(ProductViewSet 등)은 각 paginations.py 클래스를 명시적으로 사용한다.
+REST_FRAMEWORK = {
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 3,
+}
+
+
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
