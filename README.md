@@ -40,7 +40,7 @@ flowchart LR
 ## 요청 처리 파이프라인
 
 ```mermaid
-flowchart LR
+flowchart TB
     req[HTTP Request] --> url[URL Router]
     url --> vs[ViewSet<br/>list · retrieve · create · update · destroy]
     vs --> ser_in[Serializer<br/>입력 검증]
