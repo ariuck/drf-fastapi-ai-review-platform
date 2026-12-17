@@ -1,5 +1,15 @@
 # AI Review Platform — Django REST + FastAPI
 
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-6.1-092E20?style=flat-square&logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/DRF-3.18-A30000?style=flat-square&logo=django&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-AI_Server-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Tests](https://img.shields.io/badge/API_tests-24-brightgreen?style=flat-square)
+
+> [포트폴리오 홈](https://github.com/ariuck) · 같은 DRF ↔ FastAPI 분리 구조를 완성해 배포한 서비스: [vision_action_platform](https://github.com/ariuck/vision_action_platform) · 감정분석 모델 서빙: [fastapi_sentiment](https://github.com/ariuck/fastapi_sentiment)
+
+**목차** — [시스템 구조](#시스템-구조) · [요청 파이프라인](#요청-처리-파이프라인) · [데이터 모델](#데이터-모델) · [API](#api) · [구현 포인트](#구현-포인트) · [테스트](#테스트) · [실행](#실행)
+
 상품 리뷰 서비스 API를 Django REST Framework로 구현하고, 리뷰 감정 분석은 별도의 FastAPI AI 서버로 분리하는 구조의 백엔드 프로젝트입니다.
 서비스 서버(CRUD · 인증 · 데이터 관리)와 AI 서버(모델 추론)를 나눠 각각 독립적으로 배포 · 확장할 수 있도록 설계했습니다.
 
